@@ -131,7 +131,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
 .pcard svg{width:64px;height:54px}.pcard strong{display:block;font-size:16px;margin-bottom:2px}.pcard span{font-size:14.5px;color:var(--mute)}
-.map{margin:22px 0 18px}.map svg{width:100%;height:auto;display:block}
+.map{margin:22px 0 18px}
 .m-bg{fill:light-dark(#E3EEFA,#10243d)}.m-road{stroke:light-dark(#fff,#1b3a63)}.m-link{stroke:var(--cob)}
 .m-lbl{font:600 15px "DM Sans",sans-serif;fill:var(--mute)}.m-name{font:700 19px "Bricolage Grotesque",sans-serif;fill:var(--ink)}.m-date{font:500 14px "DM Sans",sans-serif;fill:var(--mute)}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
@@ -146,7 +146,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media(max-width:900px){.pbanner,.pts-top{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.pgrid{grid-template-columns:1fr}}
 #mapa{height:420px;border-radius:16px;border:1px solid var(--line);overflow:hidden;z-index:0;background:var(--soft)}
-#mapa .m-bg{fill:transparent}
+.tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
 .pin{width:40px;height:52px;filter:drop-shadow(0 6px 8px rgba(8,28,54,.35))}
 .pin.on::before{content:"";position:absolute;left:-10px;top:-6px;width:60px;height:60px;border-radius:50%;background:#4C93D6;opacity:.25;animation:pulse 2.4s ease-in-out infinite}
 .leaflet-popup-content{font:14px/1.45 "DM Sans",sans-serif;margin:12px 14px}
@@ -437,8 +437,9 @@ const P=[
  {n:'CUCEI',d:'Blvd. Marcelino García Barragán 1421, Guadalajara',f:'Próximamente · 2028',c:[20.6567,-103.3253],on:0}];
 const map=LF.map(box,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
 const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
-LF.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:'abcd',
- attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:dark?'tiles-dark':'',
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'}).addTo(map);
+map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
 const pin=on=>LF.divIcon({className:'',iconSize:[40,52],iconAnchor:[20,50],popupAnchor:[0,-46],
  html:`<div class="pin ${on?'on':''}" style="position:relative"><svg viewBox="0 0 40 52" width="40" height="52"><path d="M20 50 C8 34 3 26 3 18 a17 17 0 0 1 34 0 c0 8-5 16-17 32z" fill="${on?'#0F2F57':'#fff'}" stroke="${on?'#fff':'#2A74BD'}" stroke-width="3" ${on?'':'stroke-dasharray="5 4"'}/><g transform="translate(8.5 10) scale(.105)" fill="none" stroke="${on?'#fff':'#2A74BD'}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40 L48 20 L84 20 L100 36 L100 52 L36 116 L164 116"/><path d="M164 20 L108 76 L192 76"/><path d="M164 20 L164 116"/></g></svg></div>`});
 P.forEach(p=>LF.marker(p.c,{icon:pin(p.on),title:p.n,alt:p.n}).addTo(map).bindPopup(`<b>${p.n}</b>${p.f}<br><span style="color:#4a5a70">${p.d}</span><br><a href="https://www.google.com/maps/dir/?api=1&destination=${p.c[0]},${p.c[1]}" target="_blank" rel="noopener">Cómo llegar</a>`));
