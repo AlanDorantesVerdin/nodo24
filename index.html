@@ -114,6 +114,36 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .legal{border-top:1px solid #1b3355;margin-top:28px;padding-top:16px;grid-column:1/-1}
 @media(max-width:900px){.hero .wrap,.promo{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.links{margin-left:0}}
 @media(max-width:600px){.nav{position:static}.steps,.two,.tiers,.tools{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.links a{padding:6px 8px;font-size:14px}}
+
+/* ilustraciones */
+.thumb{height:118px;border-radius:10px;margin:-4px -4px 6px;background:light-dark(#EEF4FB,#0e2240);background-image:radial-gradient(light-dark(#d3e2f3,#1b3a63) 1.2px,transparent 1.2px);background-size:14px 14px;display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:82%;height:100%;transition:transform .25s}
+.item:hover .thumb svg{transform:scale(1.06) rotate(-2deg)}
+.step .ill{height:92px;margin:-4px 0 6px}.step .ill svg{height:100%;width:auto}
+.step{display:flex;flex-direction:column}.step .n{position:absolute;top:18px;right:18px;margin:0}
+.pbanner{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(700px 300px at 85% 30%,#14406f 0,transparent 65%),var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding:clamp(24px,4vw,48px);margin:22px 0 28px}
+.pbanner .g{position:absolute;inset:0;background-image:linear-gradient(#123257 1px,transparent 1px),linear-gradient(90deg,#123257 1px,transparent 1px);background-size:32px 32px;opacity:.4}
+.pbanner>div{position:relative}
+.pbanner h3{font-size:clamp(32px,4.4vw,54px);line-height:1.02;margin:6px 0 14px}.pbanner h3 span{color:var(--nodo)}
+.pbanner p{color:#cfe0f4;font-size:17px}
+.pbanner svg{width:100%;height:auto;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.pcard svg{width:64px;height:54px}.pcard strong{display:block;font-size:16px;margin-bottom:2px}.pcard span{font-size:14.5px;color:var(--mute)}
+.map{margin:22px 0 18px}.map svg{width:100%;height:auto;display:block}
+.m-bg{fill:light-dark(#E3EEFA,#10243d)}.m-road{stroke:light-dark(#fff,#1b3a63)}.m-link{stroke:var(--cob)}
+.m-lbl{font:600 15px "DM Sans",sans-serif;fill:var(--mute)}.m-name{font:700 19px "Bricolage Grotesque",sans-serif;fill:var(--ink)}.m-date{font:500 14px "DM Sans",sans-serif;fill:var(--mute)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.scene svg{width:100%;height:auto;display:block;max-width:380px;margin:0 auto 10px}
+.pts-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.pts-top svg{width:100%;max-width:360px;height:auto;display:block;margin-left:auto;transform:rotate(3deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fl{animation:bob 4s ease-in-out infinite}.a2{animation-delay:-1.3s}.a3{animation-delay:-2.6s}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px}
+.strip figure{margin:0;text-align:center;font-size:13px;color:#bcd2ea}.strip svg{width:100%;height:auto;display:block;background:#0e284a;border:1px solid #23466f;border-radius:12px;padding:6px}
+@media(prefers-reduced-motion:reduce){.fl,.pulse{animation:none}}
+@media(max-width:900px){.pbanner,.pts-top{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -154,16 +184,16 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     <rect x="410" y="318" width="42" height="8" rx="4" fill="#4C93D6"/>
     <text x="431" y="356" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#cfe0f4">Acopio</text>
   </svg>
-</div></header>
+</div><div class="wrap" style="position:relative"><div class="strip"><figure><div data-art="res"></div><figcaption>Resistencias</figcaption></figure><figure><div data-art="led"></div><figcaption>LED</figcaption></figure><figure><div data-art="proto"></div><figcaption>Protoboards</figcaption></figure><figure><div data-art="uno"></div><figcaption>Tarjetas</figcaption></figure><figure><div data-art="esp32"></div><figcaption>ESP32</figcaption></figure><figure><div data-art="hcsr04"></div><figcaption>Sensores</figcaption></figure></div></div></header>
 
 <section class="band" id="como"><div class="wrap">
   <h2>Cómo funciona</h2>
   <p class="lead">Sin registro obligatorio, sin cantidad mínima y sin salir de tu edificio.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Revisa el catálogo</h3><p>Consulta aquí qué hay en la máquina de tu plantel y cuántas piezas quedan antes de bajar.</p></div>
-    <div class="step"><div class="n">2</div><h3>Elige en la pantalla</h3><p>Busca por categoría; la máquina muestra el precio total, con IVA incluido, antes de cobrar.</p></div>
-    <div class="step"><div class="n">3</div><h3>Paga como prefieras</h3><p>Tarjeta de crédito o débito, celular, monedas o billetes de $20 a $200, con cambio.</p></div>
-    <div class="step"><div class="n">4</div><h3>Recoge tu pieza</h3><p>Sale en bolsa antiestática con etiqueta. Si no cae, el cobro se reembolsa solo y te damos 10 puntos.</p></div>
+    <div class="step"><div class="n">1</div><div class="ill" data-icon="phone"></div><h3>Revisa el catálogo</h3><p>Consulta aquí qué hay en la máquina de tu plantel y cuántas piezas quedan antes de bajar.</p></div>
+    <div class="step"><div class="n">2</div><div class="ill" data-icon="screen"></div><h3>Elige en la pantalla</h3><p>Busca por categoría; la máquina muestra el precio total, con IVA incluido, antes de cobrar.</p></div>
+    <div class="step"><div class="n">3</div><div class="ill" data-icon="pay"></div><h3>Paga como prefieras</h3><p>Tarjeta de crédito o débito, celular, monedas o billetes de $20 a $200, con cambio.</p></div>
+    <div class="step"><div class="n">4</div><div class="ill" data-icon="bag"></div><h3>Recoge tu pieza</h3><p>Sale en bolsa antiestática con etiqueta. Si no cae, el cobro se reembolsa solo y te damos 10 puntos.</p></div>
   </div>
 </div></section>
 
@@ -181,6 +211,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
 <section class="band" id="ubicaciones"><div class="wrap">
   <h2>Ubicaciones</h2>
+  <div class="map" data-scene="map"></div>
   <div class="two">
     <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Colomos</h3><p>Máquina NX-01 en el edificio de laboratorios, junto a la zona de prácticas de electrónica.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
     <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Tonalá</h3><p>Máquina NX-01 en el edificio de laboratorios del plantel.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
@@ -188,22 +219,19 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   <p class="small" style="margin-top:16px">Próximamente: CUCEI en 2028 y más planteles de la Zona Metropolitana de Guadalajara en 2029. El horario de acceso es el de cada edificio.</p>
 </div></section>
 
-<section class="band soft" id="promociones"><div class="wrap promo">
-  <div><h2>Enciende el Nodo</h2><p class="lead">La campaña de lanzamiento en cada plantel nuevo.</p><img class="banner" alt="Banner de Nodo24: tu primera pieza va por nosotros, hasta $15 de descuento en tu primera compra" src="banner.jpg" loading="lazy" width="1200" height="628"></div>
-  <div class="plist">
-    <div class="p"><strong>Tu primera pieza va por nosotros</strong>Hasta $15 de descuento en tu primera compra durante las dos primeras semanas de operación, una vez por usuario registrado.</div>
-    <div class="p"><strong>Fundadores Nodo24</strong>Los primeros 200 registrados reciben 30 puntos y un paquete de inicio con LED, resistencias y jumpers.</div>
-    <div class="p"><strong>Reto 60 segundos</strong>Enciende un LED en una protoboard en menos de un minuto el día del lanzamiento y gana puntos; los tres mejores tiempos ganan una tarjeta, un módulo o una protoboard.</div>
-    <div class="p"><strong>Puntos dobles en parciales</strong>Cada compra en semana de exámenes y entrega de proyectos suma el doble.</div>
-    <div class="p"><strong>Trae a tu compa</strong>25 puntos para ti y para quien invites cuando haga su primera compra.</div>
-    <div class="p"><strong>#HechoConNodo24</strong>Publica tu proyecto armado con piezas de la máquina y gana piezas para tu proyecto final.</div>
-    <p class="small">Cada promoción tiene vigencia, condiciones y límite de premios publicados en esta página y en la pantalla de la máquina.</p>
+<section class="band soft" id="promociones"><div class="wrap">
+  <h2>Enciende el Nodo</h2><p class="lead">La campaña de lanzamiento en cada plantel nuevo.</p>
+  <div class="pbanner"><div class="g"></div>
+    <div><span class="tag">Lanzamiento · CETI Colomos y CETI Tonalá · marzo 2027</span><h3>Tu primera pieza <span>va por nosotros</span></h3><p>Regístrate, compra en la máquina y te descontamos hasta $15 en tu primera pieza. Válido las dos primeras semanas, una vez por usuario.</p><div class="btns"><a class="btn fill" href="#puntos">Quiero mi cupón</a><a class="btn ghost" href="#catalogo">Ver qué hay en la máquina</a></div></div>
+    <div data-scene="promo"></div>
   </div>
+  <div class="pgrid"><div class="pcard"><div data-icon="gift"></div><div><strong>Tu primera pieza va por nosotros</strong><span>Hasta $15 de descuento en tu primera compra durante las dos primeras semanas, una vez por usuario registrado.</span></div></div><div class="pcard"><div data-art="led"></div><div><strong>Fundadores Nodo24</strong><span>Los primeros 200 registrados reciben 30 puntos y un paquete de inicio con LED, resistencias y jumpers.</span></div></div><div class="pcard"><div data-icon="timer"></div><div><strong>Reto 60 segundos</strong><span>Enciende un LED en una protoboard en menos de un minuto el día del lanzamiento; los tres mejores tiempos ganan una tarjeta, un módulo o una protoboard.</span></div></div><div class="pcard"><div data-icon="x2"></div><div><strong>Puntos dobles en parciales</strong><span>Cada compra en semana de exámenes y entrega de proyectos suma el doble.</span></div></div><div class="pcard"><div data-icon="friends"></div><div><strong>Trae a tu compa</strong><span>25 puntos para ti y para quien invites cuando haga su primera compra.</span></div></div><div class="pcard"><div data-icon="camera"></div><div><strong>#HechoConNodo24</strong><span>Publica tu proyecto armado con piezas de la máquina y gana piezas para tu proyecto final.</span></div></div></div>
+  <p class="small" style="margin-top:14px">Cada promoción tiene vigencia, condiciones y límite de premios publicados en esta página y en la pantalla de la máquina.</p>
 </div></section>
 
 <section class="band dark" id="puntos"><div class="wrap">
-  <h2>Programa de puntos</h2>
-  <p class="lead">Regístrate una vez y cada compra en la máquina suma puntos que cambias por piezas.</p>
+  <div class="pts-top"><div><h2>Programa de puntos</h2>
+  <p class="lead">Regístrate una vez y cada compra en la máquina suma sellos que cambias por piezas.</p></div><div data-scene="stamps"></div></div>
   <div class="tiers">
     <div class="tier"><strong>5 sellos</strong>Un paquete de piezas básicas a elegir.</div>
     <div class="tier"><strong>10 sellos</strong>Un sensor o módulo del catálogo.</div>
@@ -223,7 +251,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
 <section class="band" id="acopio"><div class="wrap two">
   <div><h2>Acopio de residuos electrónicos</h2><p>Junto a cada máquina hay un módulo donde puedes dejar componentes que ya no sirven y pilas usadas. Nodo24 los entrega a un gestor autorizado y conserva los comprobantes.</p><p>Usamos el empaque mínimo: una bolsa reciclable con etiqueta, sin blíster ni sobreempaque.</p></div>
-  <div class="place"><h3>Qué puedes dejar</h3><ul><li>Resistencias, capacitores, LED y circuitos dañados</li><li>Módulos y tarjetas que ya no funcionan</li><li>Pilas y baterías usadas</li><li>Cables y protoboards rotos</li></ul></div>
+  <div class="place"><div class="scene" data-scene="acopio"></div><h3>Qué puedes dejar</h3><ul><li>Resistencias, capacitores, LED y circuitos dañados</li><li>Módulos y tarjetas que ya no funcionan</li><li>Pilas y baterías usadas</li><li>Cables y protoboards rotos</li></ul></div>
 </div></section>
 
 <section class="band soft" id="preguntas"><div class="wrap">
@@ -257,29 +285,111 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 </div></footer>
 
 <script>
+const L=(x1,y1,x2,y2,c='#a9b4c0',w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const T=(x,y,s,t,c='#fff',w=700,a='middle')=>`<text x="${x}" y="${y}" font-family="DM Sans,sans-serif" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="${a}">${t}</text>`;
+const pins=(x1,x2,y,c='#d8b45a',h=8)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="${h}" stroke-dasharray="2.6 3.6"/>`;
+const holes=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#9fb0c3" stroke-width="2.6" stroke-dasharray="2.6 3.4"/>`;
+const shadow=(cx=80,rx=50)=>`<ellipse cx="${cx}" cy="92" rx="${rx}" ry="4" fill="#081C36" opacity=".12"/>`;
+const resistor=(y,b)=>L(8,y,152,y)+`<rect x="48" y="${y-12}" width="64" height="24" rx="12" fill="#e9cf98"/><rect x="48" y="${y-12}" width="64" height="9" rx="4.5" fill="#fff" opacity=".35"/>`+b.map((c,i)=>`<rect x="${60+i*11+(i==3?6:0)}" y="${y-12}" width="6" height="24" fill="${c}"/>`).join('');
+const dip=(t)=>shadow(80,46)+[0,1,2,3].map(i=>`<rect x="${60+i*13}" y="24" width="5" height="14" rx="1" fill="#c9d1da"/><rect x="${60+i*13}" y="62" width="5" height="14" rx="1" fill="#c9d1da"/>`).join('')+`<rect x="50" y="34" width="66" height="32" rx="3" fill="#1d2430"/><path d="M50 44 a6 6 0 0 1 0 12z" fill="#3a4554"/>`+T(85,55,10,t,'#d6dde6',600);
+const ART={
+res:shadow()+`<g opacity=".45">${resistor(38,['#3b6fb0','#1d2430','#c8402f','#c9a43a'])}</g>`+resistor(58,['#7a4a1f','#1d2430','#e0702a','#c9a43a']),
+capc:shadow(80,30)+L(72,50,70,90)+L(88,50,90,90)+`<circle cx="80" cy="38" r="22" fill="#e28a3c"/><ellipse cx="74" cy="31" rx="9" ry="6" fill="#fff" opacity=".3"/>`+T(80,43,12,'104','#5a2b0c'),
+cape:shadow(80,30)+L(72,70,72,92)+L(88,70,88,86)+`<rect x="58" y="14" width="44" height="58" rx="7" fill="#1c3f73"/><rect x="88" y="14" width="10" height="58" fill="#c9d6e6"/>`+T(93,34,10,'−','#1c3f73')+T(93,50,10,'−','#1c3f73')+`<ellipse cx="80" cy="16" rx="22" ry="5" fill="#9fb0c3"/><rect x="62" y="22" width="8" height="44" rx="4" fill="#fff" opacity=".18"/>`,
+led:shadow(80,44)+[['#e2473a',52],['#2e9e5b',80],['#4C93D6',108]].map(([c,x])=>L(x-5,60,x-5,92)+L(x+5,60,x+5,86)+`<circle cx="${x}" cy="34" r="17" fill="${c}" opacity=".18"/><path d="M${x-10} 60 V34 a10 10 0 0 1 20 0 V60z" fill="${c}"/><rect x="${x-12}" y="57" width="24" height="5" rx="2" fill="${c}"/><rect x="${x-6}" y="30" width="4" height="20" rx="2" fill="#fff" opacity=".45"/>`).join(''),
+diode:shadow()+L(10,50,150,50)+`<rect x="52" y="40" width="56" height="20" rx="5" fill="#222c38"/><rect x="96" y="40" width="7" height="20" fill="#c9d1da"/><rect x="56" y="43" width="34" height="4" rx="2" fill="#fff" opacity=".15"/>`,
+trans:shadow(80,40)+[52,104].map(x=>L(x-8,68,x-10,94)+L(x,68,x,94)+L(x+8,68,x+10,94)+`<path d="M${x-16} 70 V40 a16 16 0 0 1 32 0 V70z" fill="#232c37"/><rect x="${x-16}" y="40" width="32" height="30" fill="#2c3644"/>`+T(x,60,7,'2N2222','#c9d1da',500)).join(''),
+ic555:dip('NE555'),
+lm358:dip('LM358'),
+pot:shadow(80,34)+L(66,70,66,92)+L(80,70,80,92)+L(94,70,94,92)+`<rect x="56" y="40" width="48" height="32" rx="3" fill="#1f5fa8"/><circle cx="80" cy="40" r="20" fill="#c9d1da"/><circle cx="80" cy="40" r="14" fill="#e6ebf1"/><rect x="77" y="26" width="6" height="28" rx="3" fill="#8b98a7" transform="rotate(35 80 40)"/>`,
+jumper:['#e2473a','#f0b429','#2e9e5b','#4C93D6','#1d2430'].map((c,i)=>`<path d="M26 ${24+i*11} C70 ${10+i*11},90 ${86-i*9},134 ${64+i*6}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><rect x="10" y="${19+i*11}" width="18" height="10" rx="2" fill="#1d2430"/><rect x="132" y="${59+i*6}" width="18" height="10" rx="2" fill="#1d2430"/>`).join(''),
+proto:shadow(80,66)+`<rect x="12" y="16" width="136" height="70" rx="5" fill="#f5f7fa" stroke="#d3dce6"/>`+L(18,22,142,22,'#e2473a',1.5)+L(18,80,142,80,'#4C93D6',1.5)+holes(22,140,27)+holes(22,140,75)+[38,44,50,56,62].map(y=>holes(22,140,y)).join('')+`<rect x="14" y="50.5" width="132" height="3" fill="#dde4ec"/>`+[68,74].map(y=>holes(22,140,y-2)).join(''),
+header:shadow()+`<g transform="rotate(-8 80 50)">`+pins(22,138,50,'#d8b45a',40)+`<rect x="18" y="45" width="124" height="11" rx="1.5" fill="#1d2430"/></g>`,
+bat:shadow(80,34)+`<path d="M104 30 C130 30,128 70,150 72" fill="none" stroke="#e2473a" stroke-width="3"/><path d="M104 40 C124 44,122 80,150 82" fill="none" stroke="#1d2430" stroke-width="3"/><rect x="50" y="22" width="56" height="68" rx="6" fill="#2b2f36"/><rect x="50" y="46" width="56" height="24" fill="#f0b429"/>`+T(78,63,15,'9V','#2b2f36',800)+`<rect x="58" y="12" width="40" height="14" rx="3" fill="#1d2430"/><circle cx="68" cy="19" r="4" fill="#c9d1da"/><rect x="82" y="15" width="8" height="8" fill="#c9d1da"/>`,
+uno:shadow(84,62)+`<rect x="16" y="14" width="136" height="74" rx="6" fill="#1f6fb2"/><rect x="6" y="22" width="30" height="20" rx="2" fill="#c9d1da"/><rect x="6" y="56" width="24" height="18" rx="2" fill="#1d2430"/>`+`<rect x="60" y="17" width="86" height="8" fill="#1d2430"/>`+pins(62,144,21,'#d8b45a',3)+`<rect x="70" y="77" width="74" height="8" fill="#1d2430"/>`+pins(72,142,81,'#d8b45a',3)+`<rect x="74" y="52" width="66" height="16" rx="2" fill="#1d2430"/><rect x="44" y="36" width="16" height="16" rx="2" fill="#2b2f36"/><circle cx="50" cy="66" r="6" fill="#c9d1da"/><rect x="100" y="34" width="8" height="5" rx="1" fill="#f0b429"/><circle cx="130" cy="38" r="3" fill="#2e9e5b"/>`,
+nano:shadow(80,56)+`<rect x="22" y="30" width="116" height="40" rx="3" fill="#1f6fb2"/>`+pins(30,134,34,'#d8b45a',5)+pins(30,134,66,'#d8b45a',5)+`<rect x="12" y="42" width="18" height="16" rx="2" fill="#c9d1da"/><rect x="70" y="40" width="20" height="20" rx="2" transform="rotate(45 80 50)" fill="#1d2430"/><rect x="104" y="44" width="10" height="12" rx="2" fill="#e6ebf1"/>`,
+esp32:shadow(80,62)+`<rect x="16" y="20" width="128" height="60" rx="4" fill="#1d2430"/>`+pins(22,138,24,'#d8b45a',5)+pins(22,138,76,'#d8b45a',5)+`<rect x="8" y="40" width="18" height="18" rx="2" fill="#c9d1da"/><rect x="62" y="32" width="56" height="36" rx="2" fill="#c9d1da"/><rect x="66" y="36" width="48" height="28" rx="1" fill="#dfe5ec"/>`+T(90,54,8,'WROOM','#7b8794',700)+`<path d="M120 34 h14 v6 h-10 v6 h10 v6 h-10 v6 h10 v6 h-14" fill="none" stroke="#d8b45a" stroke-width="2.2"/><rect x="34" y="34" width="10" height="7" rx="1" fill="#e6ebf1"/><rect x="34" y="58" width="10" height="7" rx="1" fill="#e6ebf1"/>`,
+hcsr04:shadow(80,64)+`<rect x="14" y="20" width="132" height="54" rx="4" fill="#1f5fa8"/>`+[46,114].map(x=>`<circle cx="${x}" cy="46" r="22" fill="#c9d1da"/><circle cx="${x}" cy="46" r="16" fill="#3b4656"/><circle cx="${x}" cy="46" r="16" fill="none" stroke="#5b6879" stroke-width="2" stroke-dasharray="1.5 2.5"/>`).join('')+`<rect x="72" y="26" width="16" height="8" rx="4" fill="#c9d1da"/>`+L(68,74,68,88,'#c9d1da',3)+L(76,74,76,88,'#c9d1da',3)+L(84,74,84,88,'#c9d1da',3)+L(92,74,92,88,'#c9d1da',3),
+l298n:shadow(80,60)+`<rect x="22" y="34" width="116" height="56" rx="4" fill="#c8402f"/><rect x="56" y="6" width="48" height="42" rx="2" fill="#1d2430"/>`+[60,66,72,78,84,90,96].map(x=>L(x+2,9,x+2,44,'#3a4554',3)).join('')+`<rect x="62" y="44" width="36" height="12" rx="1" fill="#2b2f36"/><rect x="24" y="56" width="20" height="26" rx="2" fill="#2a74bd"/><rect x="116" y="56" width="20" height="26" rx="2" fill="#2a74bd"/><rect x="62" y="70" width="36" height="14" rx="2" fill="#2a74bd"/>`,
+relay:shadow(80,56)+`<rect x="24" y="24" width="112" height="60" rx="4" fill="#1f5fa8"/><rect x="54" y="20" width="56" height="44" rx="3" fill="#2a74bd"/><rect x="54" y="20" width="56" height="10" rx="3" fill="#4C93D6"/>`+L(62,40,100,40,'#cfe0f4',2)+L(62,47,92,47,'#cfe0f4',2)+L(62,54,96,54,'#cfe0f4',2)+`<rect x="112" y="40" width="22" height="34" rx="2" fill="#2e9e5b"/><circle cx="123" cy="48" r="3" fill="#c9d1da"/><circle cx="123" cy="58" r="3" fill="#c9d1da"/><circle cx="123" cy="68" r="3" fill="#c9d1da"/><circle cx="38" cy="36" r="3.5" fill="#e2473a"/>`,
+lcd:shadow(80,66)+`<rect x="12" y="16" width="136" height="70" rx="4" fill="#2e7d4f"/>`+pins(26,96,22,'#d8b45a',4)+`<rect x="20" y="30" width="120" height="48" rx="2" fill="#1d2430"/><rect x="27" y="37" width="106" height="34" rx="1" fill="#2f86d8"/>`+T(32,52,11,'HOLA, NODO24','#eaf4ff',700,'start')+T(32,66,11,'LISTO 24/7 :)','#eaf4ff',700,'start'),
+servo:shadow(80,50)+`<g transform="translate(0 6)"><path d="M44 70 C30 80,22 84,10 86" fill="none" stroke="#e0702a" stroke-width="3"/><path d="M44 72 C30 84,22 88,10 92" fill="none" stroke="#c8402f" stroke-width="3"/><path d="M44 74 C32 88,24 92,14 96" fill="none" stroke="#6b3a1a" stroke-width="3"/><rect x="28" y="44" width="104" height="12" rx="3" fill="#1f5fa8"/><rect x="42" y="32" width="76" height="46" rx="4" fill="#2a74bd"/><circle cx="62" cy="32" r="12" fill="#2a74bd"/><circle cx="62" cy="24" r="5" fill="#e6ebf1"/><path d="M48 24 h28 a4 4 0 0 1 0 6 h-28 a4 4 0 0 1 0-6z" transform="rotate(-20 62 27)" fill="#f5f7fa"/>`+T(92,62,10,'SG90','#cfe0f4',700)+'</g>',
+};
+const ICON={
+phone:`<rect x="38" y="6" width="44" height="80" rx="8" fill="#0F2F57"/><rect x="42" y="14" width="36" height="62" rx="3" fill="#E3EEFA"/>`+[0,1,2].map(r=>[0,1].map(c=>`<rect x="${45+c*17}" y="${18+r*19}" width="14" height="15" rx="2" fill="${(r+c)%2?'#4C93D6':'#2A74BD'}"/>`).join('')).join('')+`<circle cx="98" cy="22" r="12" fill="#2e9e5b"/><path d="M92 22 l4 4 l8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+screen:`<rect x="22" y="10" width="76" height="60" rx="8" fill="#0F2F57"/><rect x="28" y="16" width="64" height="40" rx="3" fill="#2f86d8"/>`+T(60,32,9,'ESP32 · A7','#fff')+T(60,47,12,'$143.00','#fff',800)+`<rect x="34" y="60" width="52" height="5" rx="2" fill="#4C93D6"/><path d="M84 54 c0-6 8-6 8 0 v8 c4-2 10 0 10 6 v10 c0 8-6 12-12 12 h-4 c-6 0-9-4-12-9 l-6-10 c-2-4 3-7 6-4 l4 4 v-17z" fill="#f2c9a5" stroke="#081C36" stroke-width="2"/>`,
+pay:`<rect x="14" y="26" width="64" height="42" rx="6" fill="#174276" transform="rotate(-10 46 47)"/><rect x="22" y="38" width="12" height="9" rx="2" fill="#d8b45a" transform="rotate(-10 46 47)"/><path d="M84 18 a10 10 0 0 1 0 14 M90 12 a18 18 0 0 1 0 26" fill="none" stroke="#4C93D6" stroke-width="3" stroke-linecap="round"/>`+[[86,72],[100,64],[96,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#d8b45a" stroke="#a8862f" stroke-width="2"/>`).join(''),
+bag:`<path d="M34 16 h52 l6 70 h-64z" fill="#b7c0cb"/><path d="M34 16 h52 l6 70 h-64z" fill="url(#none)" stroke="#8b98a7" stroke-width="2"/><rect x="34" y="16" width="52" height="8" fill="#9aa6b2"/><rect x="42" y="38" width="36" height="26" rx="2" fill="#fff"/>`+T(60,49,7,'nodo24','#0F2F57',800)+T(60,59,6,'ESD · A7','#4a5a70',600)+`<rect x="48" y="66" width="24" height="12" rx="2" fill="#4C93D6" opacity=".5"/>`,
+timer:`<circle cx="60" cy="50" r="30" fill="#E3EEFA" stroke="#0F2F57" stroke-width="5"/><rect x="54" y="10" width="12" height="8" rx="2" fill="#0F2F57"/><path d="M60 50 V30" stroke="#2A74BD" stroke-width="5" stroke-linecap="round"/><path d="M60 50 L74 58" stroke="#0F2F57" stroke-width="4" stroke-linecap="round"/>`+T(60,92,13,'60 s','#0F2F57',800),
+x2:`<path d="M60 10 l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#f0b429"/>`+T(60,62,20,'×2','#0F2F57',800),
+friends:`<circle cx="44" cy="34" r="14" fill="#2A74BD"/><path d="M20 82 a24 24 0 0 1 48 0z" fill="#2A74BD"/><circle cx="78" cy="38" r="12" fill="#4C93D6"/><path d="M58 82 a20 20 0 0 1 40 0z" fill="#4C93D6"/><circle cx="98" cy="22" r="11" fill="#2e9e5b"/>`+T(98,27,13,'+','#fff',800),
+camera:`<rect x="18" y="28" width="84" height="54" rx="8" fill="#0F2F57"/><rect x="42" y="18" width="30" height="14" rx="4" fill="#0F2F57"/><circle cx="60" cy="55" r="18" fill="#E3EEFA"/><circle cx="60" cy="55" r="10" fill="#2A74BD"/><circle cx="90" cy="38" r="4" fill="#f0b429"/>`,
+gift:`<rect x="24" y="40" width="72" height="44" rx="4" fill="#2A74BD"/><rect x="20" y="30" width="80" height="14" rx="3" fill="#4C93D6"/><rect x="55" y="30" width="10" height="54" fill="#f0b429"/><path d="M60 30 c-10-18-30-12-20 0 M60 30 c10-18 30-12 20 0" fill="none" stroke="#f0b429" stroke-width="5"/>`,
+};
+const svgArt=(k,vb='0 0 160 100')=>`<svg viewBox="${vb}" aria-hidden="true" focusable="false">${ART[k]||ICON[k]||''}</svg>`;
+const nest=(k,x,y,w,cls='')=>`<svg class="${cls}" x="${x}" y="${y}" width="${w}" height="${w*100/160}" viewBox="0 0 160 100">${ART[k]}</svg>`;
+const SCENE={
+promo:()=>`<svg viewBox="0 0 440 330" role="img" aria-label="Cupón de bienvenida de $15 rodeado de componentes electrónicos">
+<g fill="none" stroke="#2A74BD" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M70 70 H120 L140 90"/><path d="M380 60 H330 L310 80"/><path d="M60 270 H120 L140 250"/><path d="M400 280 H340 L320 260"/></g>
+<g fill="#081C36" stroke="#4C93D6" stroke-width="3"><circle cx="140" cy="90" r="5"/><circle cx="310" cy="80" r="5"/><circle cx="140" cy="250" r="5"/><circle cx="320" cy="260" r="5"/></g>
+<g transform="rotate(-6 220 170)">
+<path d="M100 95 h230 a10 10 0 0 1 10 10 v130 a10 10 0 0 1-10 10 h-230 a10 10 0 0 1-10-10 v-130 a10 10 0 0 1 10-10z" fill="#E3EEFA"/>
+<circle cx="268" cy="95" r="11" fill="#0d2748"/><circle cx="268" cy="245" r="11" fill="#0d2748"/>
+<line x1="268" y1="110" x2="268" y2="232" stroke="#8fb2d8" stroke-width="2.5" stroke-dasharray="6 6"/>
+<text x="110" y="128" font-family="DM Sans,sans-serif" font-size="11" font-weight="700" letter-spacing=".8" fill="#2A74BD">CUPÓN DE BIENVENIDA</text>
+<text x="106" y="200" font-family="Bricolage Grotesque,sans-serif" font-size="74" font-weight="800" fill="#0F2F57">$15</text>
+<text x="110" y="228" font-family="DM Sans,sans-serif" font-size="13" font-weight="600" fill="#4a5a70">en tu primera pieza</text>
+<g transform="translate(304 170) rotate(-90)"><text x="0" y="5" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#0F2F57">N24-FUNDADOR</text></g>
+<circle cx="322" cy="120" r="5" fill="#4C93D6"/><circle cx="322" cy="220" r="5" fill="#4C93D6"/></g>
+${nest('led',6,4,150,'fl a1')}${nest('esp32',270,218,170,'fl a2')}${nest('res',0,236,150,'fl a3')}${nest('servo',300,0,140,'fl a1')}
+</svg>`,
+map:()=>`<svg viewBox="0 0 1180 280" role="img" aria-label="Mapa ilustrativo de la Zona Metropolitana de Guadalajara con las máquinas de CETI Colomos y CETI Tonalá y la próxima en CUCEI">
+<rect width="1180" height="280" rx="16" class="m-bg"/>
+<g class="m-road" fill="none" stroke-linecap="round"><ellipse cx="590" cy="150" rx="430" ry="120" stroke-width="14"/><path d="M0 120 C300 90,800 210,1180 150" stroke-width="9"/><path d="M380 0 C430 120,520 200,560 280" stroke-width="9"/><path d="M760 0 C720 100,800 200,900 280" stroke-width="7"/><path d="M120 260 C400 230,700 250,1100 40" stroke-width="6"/></g>
+<text x="590" y="40" text-anchor="middle" class="m-lbl">Periférico</text>
+<path d="M590 150 L360 108 M590 150 L860 178" class="m-link" fill="none" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+${[[360,108,'CETI Colomos','Marzo 2027',1],[860,178,'CETI Tonalá','Marzo 2027',1],[590,150,'CUCEI','2028',0]].map(([x,y,n,f,on])=>`<g transform="translate(${x} ${y})"><circle cy="-32" r="${on?30:0}" fill="#4C93D6" opacity=".25" class="${on?'pulse':''}"/><path d="M0 0 c-14-16-18-24-18-32 a18 18 0 0 1 36 0 c0 8-4 16-18 32z" transform="translate(0 0)" fill="${on?'#0F2F57':'#fff'}" stroke="${on?'#0F2F57':'#2A74BD'}" stroke-width="3" ${on?'':'stroke-dasharray="5 4"'}/><circle cy="-32" r="7" fill="${on?'#4C93D6':'#2A74BD'}"/><text x="0" y="30" text-anchor="middle" class="m-name">${n}</text><text x="0" y="48" text-anchor="middle" class="m-date">${f}</text></g>`).join('')}
+</svg>`,
+acopio:()=>`<svg viewBox="0 0 320 230" role="img" aria-label="Módulo de acopio de Nodo24 recibiendo componentes y pilas usadas">
+<ellipse cx="170" cy="216" rx="110" ry="8" fill="#081C36" opacity=".12"/>
+<rect x="100" y="70" width="140" height="146" rx="12" fill="#0F2F57"/><rect x="122" y="88" width="96" height="12" rx="6" fill="#06152a"/>
+<g transform="translate(170 150)">${[0,120,240].map(a=>`<g transform="rotate(${a})"><path d="M-20 -12 A23 23 0 0 1 14 -19" fill="none" stroke="#4C93D6" stroke-width="6" stroke-linecap="round"/><path d="M10 -28 L22 -17 L7 -11z" fill="#4C93D6"/></g>`).join('')}</g>
+<text x="170" y="206" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="14" font-weight="700" fill="#cfe0f4">Acopio</text>
+${nest('bat',120,0,86,'fl a1')}${nest('res',0,30,120,'fl a2')}${nest('capc',200,8,96,'fl a3')}
+</svg>`,
+stamps:()=>`<svg viewBox="0 0 360 210" role="img" aria-label="Tarjeta de sellos del programa de puntos Nodo24 con siete de quince sellos">
+<rect x="6" y="6" width="348" height="198" rx="18" fill="#E3EEFA"/><rect x="6" y="6" width="348" height="46" rx="18" fill="#2A74BD"/><rect x="6" y="34" width="348" height="18" fill="#2A74BD"/>
+<text x="26" y="37" font-family="Bricolage Grotesque,sans-serif" font-size="20" font-weight="800" fill="#fff">nodo<tspan fill="#cfe7ff">24</tspan> · puntos</text>
+${Array.from({length:15},(_,i)=>{const x=44+(i%5)*68,y=90+Math.floor(i/5)*40,on=i<7;return `<circle cx="${x}" cy="${y}" r="16" fill="${on?'#0F2F57':'none'}" stroke="${on?'#0F2F57':'#8fb2d8'}" stroke-width="2.5" ${on?'':'stroke-dasharray="4 4"'}/>`+(on?`<path d="M${x-7} ${y} l5 5 l9-10" fill="none" stroke="#4C93D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`:'')}).join('')}
+</svg>`,
+};
+
+document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=svgArt(e.dataset.art));
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=svgArt(e.dataset.icon,'0 0 120 96'));
+document.querySelectorAll('[data-scene]').forEach(e=>e.innerHTML=SCENE[e.dataset.scene]());
 {
 const C=[
- ['Resistencias de carbón ¼ W, paquete de 10 (10 valores)','Componentes',3.5,[38,22]],
- ['Capacitores cerámicos, paquete de 10','Componentes',5.5,[14,9]],
- ['Capacitores electrolíticos, paquete de 5','Componentes',7.5,[11,3]],
- ['LED de 5 mm, paquete de 10','Componentes',7.5,[17,12]],
- ['Diodos 1N4007, paquete de 10','Componentes',7.5,[9,0]],
- ['Transistores 2N2222 / BC547, paquete de 5','Componentes',6.5,[12,8]],
- ['Temporizador 555','Componentes',8,[7,2]],
- ['Amplificador LM358','Componentes',8,[6,5]],
- ['Potenciómetro 10 kΩ','Componentes',6.5,[10,6]],
- ['Juego de 10 cables jumper dupont','Armado',6.5,[20,14]],
- ['Protoboard de 830 puntos','Armado',38.5,[7,4]],
- ['Headers de 40 pines','Armado',6.5,[13,10]],
- ['Batería de 9 V con broche','Armado',40,[9,2]],
- ['Tarjeta compatible con Arduino Uno','Tarjetas',137.5,[5,3]],
- ['Tarjeta compatible con Arduino Nano','Tarjetas',100,[4,0]],
- ['Tarjeta de desarrollo ESP32 DevKit','Tarjetas',143,[6,2]],
- ['Sensor ultrasónico HC-SR04','Módulos',49,[6,4]],
- ['Driver de motores L298N','Módulos',49,[3,1]],
- ['Módulo relevador de 1 canal','Módulos',49,[5,5]],
- ['Pantalla LCD 16×2','Módulos',49,[4,2]],
- ['Servomotor SG90','Módulos',49,[6,3]]];
+ ['Resistencias de carbón ¼ W, paquete de 10 (10 valores)','Componentes',3.5,[38,22],'res'],
+ ['Capacitores cerámicos, paquete de 10','Componentes',5.5,[14,9],'capc'],
+ ['Capacitores electrolíticos, paquete de 5','Componentes',7.5,[11,3],'cape'],
+ ['LED de 5 mm, paquete de 10','Componentes',7.5,[17,12],'led'],
+ ['Diodos 1N4007, paquete de 10','Componentes',7.5,[9,0],'diode'],
+ ['Transistores 2N2222 / BC547, paquete de 5','Componentes',6.5,[12,8],'trans'],
+ ['Temporizador 555','Componentes',8,[7,2],'ic555'],
+ ['Amplificador LM358','Componentes',8,[6,5],'lm358'],
+ ['Potenciómetro 10 kΩ','Componentes',6.5,[10,6],'pot'],
+ ['Juego de 10 cables jumper dupont','Armado',6.5,[20,14],'jumper'],
+ ['Protoboard de 830 puntos','Armado',38.5,[7,4],'proto'],
+ ['Headers de 40 pines','Armado',6.5,[13,10],'header'],
+ ['Batería de 9 V con broche','Armado',40,[9,2],'bat'],
+ ['Tarjeta compatible con Arduino Uno','Tarjetas',137.5,[5,3],'uno'],
+ ['Tarjeta compatible con Arduino Nano','Tarjetas',100,[4,0],'nano'],
+ ['Tarjeta de desarrollo ESP32 DevKit','Tarjetas',143,[6,2],'esp32'],
+ ['Sensor ultrasónico HC-SR04','Módulos',49,[6,4],'hcsr04'],
+ ['Driver de motores L298N','Módulos',49,[3,1],'l298n'],
+ ['Módulo relevador de 1 canal','Módulos',49,[5,5],'relay'],
+ ['Pantalla LCD 16×2','Módulos',49,[4,2],'lcd'],
+ ['Servomotor SG90','Módulos',49,[6,3],'servo']];
 const cats=['Todo','Componentes','Armado','Módulos','Tarjetas'];
 let cat='Todo';
 const $=id=>document.getElementById(id);
@@ -289,7 +399,7 @@ function draw(){
   const q=$('q').value.trim().toLowerCase(),m=+$('m').value;
   const list=C.filter(c=>(cat==='Todo'||c[1]===cat)&&c[0].toLowerCase().includes(q));
   $('cards').innerHTML=list.length?list.map(c=>{const s=c[3][m],k=s===0?'out':s<5?'low':'ok',t=s===0?'Agotado · reabasto en 24 h':s<5?`Quedan ${s}`:`${s} disponibles`;
-    return `<article class="item"><span class="cat">${esc(c[1])}</span><h3>${esc(c[0])}</h3><div class="row"><span class="price">${fmt(c[2])}<small style="display:block;font:500 12px DM Sans,sans-serif;opacity:.7">+ IVA · total ${fmt(Math.round(c[2]*1.16*2)/2)}</small></span><span class="stock"><span class="dot ${k}"></span>${t}</span></div></article>`}).join('')
+    return `<article class="item"><div class="thumb">${svgArt(c[4])}</div><span class="cat">${esc(c[1])}</span><h3>${esc(c[0])}</h3><div class="row"><span class="price">${fmt(c[2])}<small style="display:block;font:500 12px DM Sans,sans-serif;opacity:.7">+ IVA · total ${fmt(Math.round(c[2]*1.16*2)/2)}</small></span><span class="stock"><span class="dot ${k}"></span>${t}</span></div></article>`}).join('')
     :'<div class="empty">No encontramos esa pieza. Escríbenos en Contacto y la consideramos para el catálogo.</div>';
 }
 $('chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
