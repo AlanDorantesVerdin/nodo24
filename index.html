@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodo24 · Componentes en tu campus</title>
+<meta name="description" content="Nodo24: máquinas expendedoras de componentes electrónicos dentro de tu plantel. Catálogo en línea, ubicaciones, promociones y programa de puntos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Nodo24 · Componentes en tu campus">
+<meta property="og:description" content="Todo lo que necesitas en un solo punto: componentes electrónicos en una máquina dentro de tu plantel.">
+<meta property="og:image" content="banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* VOICE: directo y estudiantil, como un cartel de laboratorio bien hecho
+   IDEA: la página se comporta como una tarjeta de circuito: secciones unidas por pistas y nodos
+   PICTURE: la máquina NX-01 dibujada en el campus, con pistas que salen hacia el catálogo
+   COLOUR and TYPE: medianoche de marca, cobalto y azul nodo; Bricolage para la marca, DM Sans para texto
+   LAYOUT: portada oscura de lado a lado, bandas claras con contenido a 1180px, catálogo como herramienta */
+:root{color-scheme:light dark;--night:#081C36;--navy:#0F2F57;--marino:#174276;--cob:#2A74BD;--nodo:#4C93D6;--ice:#E3EEFA;
+--bg:light-dark(#ffffff,#0b1a2e);--soft:light-dark(#F2F7FD,#10243d);--ink:light-dark(#0c1b2e,#e7eef8);--mute:light-dark(#4a5a70,#a9bbd2);--line:light-dark(#d6e2f0,#21395a);--card:light-dark(#ffffff,#132a47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cob)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.small{font-size:13.5px;color:var(--mute)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(8,28,54,.94);backdrop-filter:blur(8px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px "Bricolage Grotesque",sans-serif}
+.brand b{color:var(--nodo)}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{color:#d7e6f7;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}
+.links a:hover,.links a:focus-visible{background:#163a66;color:#fff}
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 80% 20%,#14406f 0,transparent 60%),var(--night);color:#fff;position:relative;overflow:hidden}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(#123257 1px,transparent 1px),linear-gradient(90deg,#123257 1px,transparent 1px);background-size:36px 36px;opacity:.45}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin-bottom:18px}
+.hero h1 span{color:var(--nodo)}
+.hero p{color:#cfe0f4;font-size:18px}
+.tag{display:inline-block;background:var(--cob);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:6px;margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px "DM Sans",sans-serif;text-decoration:none;border:2px solid var(--nodo);cursor:pointer}
+.btn.fill{background:var(--nodo);color:var(--night)}.btn.ghost{color:#fff;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #9cc7f0;outline-offset:2px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;color:#cfe0f4;font-size:14px}
+.facts strong{display:block;color:#fff;font:700 24px "Bricolage Grotesque",sans-serif}
+.hero svg{width:100%;height:auto;max-height:520px}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+.blink{animation:pulse 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}html{scroll-behavior:auto}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:#fff;font-weight:700;margin-bottom:12px;box-shadow:0 0 0 4px var(--ice)}
+.soft{background:var(--soft)}
+/* catalog */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px;margin:22px 0 12px}
+input,select,textarea{font:16px "DM Sans",sans-serif;min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.item .cat{font-size:13px;color:var(--mute)}
+.item h3{font:600 17px "DM Sans",sans-serif;margin:0}
+.item .row{display:flex;justify-content:space-between;align-items:end;margin-top:auto;padding-top:10px}
+.price{font:700 22px "Bricolage Grotesque",sans-serif;white-space:nowrap}
+.stock{font-size:13.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%}
+.ok{background:#2e9e5b}.low{background:#d99a1c}.out{background:#c2473a}
+.sel{font-size:13px;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+/* places */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.place .st{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ice);color:var(--marino)}
+.place ul{margin:10px 0 0;padding-left:18px}
+/* promos */
+.promo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.banner{width:100%;border-radius:14px;display:block;box-shadow:0 20px 40px -24px rgba(8,28,54,.6)}
+.plist{display:grid;gap:12px}
+.p{border-left:3px solid var(--cob);padding:4px 0 4px 14px}
+.p strong{display:block}
+/* points */
+.dark{background:var(--night);color:#fff}
+.dark .lead,.dark .small{color:#bcd2ea}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.tier{border:1px solid #23466f;border-radius:14px;padding:18px;background:#0e284a}
+.tier strong{font:700 26px "Bricolage Grotesque",sans-serif;color:var(--nodo);display:block}
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.dark input,.dark select{background:#0e284a;color:#fff;border-color:#2b5585}
+.ok-msg{border-radius:12px;padding:14px 16px;background:#0f3b2a;color:#d9f6e6;display:none}
+.err{color:#ffb4a8;font-size:14px;min-height:1.2em}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:30px}
+details p{margin:10px 0 0;color:var(--mute)}
+/* footer */
+footer{background:#06152a;color:#b7c9df;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:24px}
+footer a{color:#d7e6f7}
+footer h3{color:#fff;font-size:16px;font-family:"DM Sans",sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legal{border-top:1px solid #1b3355;margin-top:28px;padding-top:16px;grid-column:1/-1}
+@media(max-width:900px){.hero .wrap,.promo{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:1fr 1fr}.links{margin-left:0}}
+@media(max-width:600px){.nav{position:static}.steps,.two,.tiers,.tools{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.links a{padding:6px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Principal"><div class="wrap">
+  <a class="brand" href="#inicio"><svg width="40" height="26" viewBox="0 0 216 140" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40 L48 20 L84 20 L100 36 L100 52 L36 116 L164 116"/><path d="M164 20 L108 76 L192 76"/><path d="M164 20 L164 116"/></g><circle cx="164" cy="116" r="18" fill="#4C93D6"/></svg>nodo<b>24</b></a>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#catalogo">Catálogo</a><a href="#ubicaciones">Ubicaciones</a><a href="#promociones">Promociones</a><a href="#puntos">Puntos</a><a href="#acopio">Acopio</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="grid"></div><div class="wrap">
+  <div>
+    <span class="tag">Llega a CETI Colomos y CETI Tonalá en marzo de 2027</span>
+    <h1>Todo lo que necesitas <span>en un solo punto</span></h1>
+    <p>Nodo24 pone una máquina con resistencias, sensores, protoboards, Arduino y ESP32 dentro del edificio donde haces tus prácticas. Eliges, pagas y la pieza cae en menos de un minuto, a cualquier hora que el plantel esté abierto.</p>
+    <div class="btns"><a class="btn fill" href="#catalogo">Ver el catálogo en línea</a><a class="btn ghost" href="#puntos">Regístrate y gana $15</a></div>
+    <div class="facts"><div><strong>43</strong>selecciones por máquina</div><div><strong>&lt; 60 s</strong>de la elección a la pieza</div><div><strong>3</strong>formas de pago</div></div>
+  </div>
+  <svg viewBox="0 0 520 480" role="img" aria-label="Ilustración de la máquina Nodo24 en un pasillo del campus, con pistas de circuito que la conectan">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#0F2F57"/><stop offset="1" stop-color="#174276"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f8" stop-opacity=".95"/><stop offset="1" stop-color="#7fb0e0" stop-opacity=".55"/></linearGradient></defs>
+    <g fill="none" stroke="#2A74BD" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M20 400 H120 L150 370"/><path d="M500 120 H420 L390 150"/><path d="M500 420 H400 L370 390"/><path d="M30 120 H100 L130 150"/></g>
+    <g fill="#081C36" stroke="#4C93D6" stroke-width="4"><circle cx="20" cy="400" r="7"/><circle cx="500" cy="120" r="7"/><circle cx="500" cy="420" r="7"/><circle cx="30" cy="120" r="7"/></g>
+    <ellipse cx="262" cy="446" rx="150" ry="16" fill="#000" opacity=".35"/>
+    <rect x="150" y="40" width="230" height="400" rx="14" fill="url(#g1)"/>
+    <rect x="370" y="40" width="22" height="400" rx="8" fill="#0a2343"/>
+    <rect x="168" y="62" width="140" height="290" rx="8" fill="url(#gl)"/>
+    <g id="tray"><rect x="176" y="0" width="124" height="6" rx="3" fill="#0F2F57" opacity=".7"/>
+      <g fill="#2A74BD"><rect x="182" y="-26" width="18" height="24" rx="3"/><rect x="206" y="-26" width="18" height="24" rx="3" fill="#4C93D6"/><rect x="230" y="-26" width="18" height="24" rx="3"/><rect x="254" y="-26" width="18" height="24" rx="3" fill="#E3EEFA"/><rect x="278" y="-26" width="18" height="24" rx="3"/></g></g>
+    <use href="#tray" y="104"/><use href="#tray" y="152"/><use href="#tray" y="200"/><use href="#tray" y="248"/><use href="#tray" y="296"/><use href="#tray" y="344"/>
+    <rect x="320" y="70" width="48" height="66" rx="6" fill="#0a2343" stroke="#4C93D6" stroke-width="2"/>
+    <rect x="327" y="78" width="34" height="24" rx="3" fill="#4C93D6" class="blink"/>
+    <rect x="327" y="110" width="34" height="18" rx="3" fill="#1b4b80"/>
+    <rect x="322" y="150" width="44" height="30" rx="5" fill="#E3EEFA"/><rect x="330" y="158" width="28" height="4" rx="2" fill="#081C36"/>
+    <rect x="322" y="194" width="44" height="10" rx="4" fill="#0a2343"/><rect x="322" y="214" width="44" height="10" rx="4" fill="#0a2343"/>
+    <rect x="176" y="372" width="180" height="44" rx="8" fill="#06152a"/>
+    <g transform="translate(206 404) scale(.55)" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M28 -60 L48 -80 L84 -80 L100 -64 L100 -48 L36 16 L164 16"/><path d="M164 -80 L108 -24 L192 -24"/><path d="M164 -80 L164 16"/></g>
+    <rect x="396" y="300" width="70" height="140" rx="8" fill="#0F2F57" stroke="#2A74BD" stroke-width="3"/>
+    <rect x="410" y="318" width="42" height="8" rx="4" fill="#4C93D6"/>
+    <text x="431" y="356" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#cfe0f4">Acopio</text>
+  </svg>
+</div></header>
+
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo funciona</h2>
+  <p class="lead">Sin registro obligatorio, sin cantidad mínima y sin salir de tu edificio.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Revisa el catálogo</h3><p>Consulta aquí qué hay en la máquina de tu plantel y cuántas piezas quedan antes de bajar.</p></div>
+    <div class="step"><div class="n">2</div><h3>Elige en la pantalla</h3><p>Busca por categoría; la máquina muestra el precio total, con IVA incluido, antes de cobrar.</p></div>
+    <div class="step"><div class="n">3</div><h3>Paga como prefieras</h3><p>Tarjeta de crédito o débito, celular, monedas o billetes de $20 a $200, con cambio.</p></div>
+    <div class="step"><div class="n">4</div><h3>Recoge tu pieza</h3><p>Sale en bolsa antiestática con etiqueta. Si no cae, el cobro se reembolsa solo y te damos 10 puntos.</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="catalogo"><div class="wrap">
+  <h2>Catálogo en línea</h2>
+  <p class="lead">Precios finales al público y existencias por máquina. Las existencias se actualizan con la telemetría de cada máquina.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Buscar: resistencia, ESP32, sensor…" aria-label="Buscar en el catálogo">
+    <select id="m" aria-label="Elegir máquina"><option value="0">Máquina CETI Colomos</option><option value="1">Máquina CETI Tonalá</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="cards" id="cards"></div>
+  <p class="small" style="margin-top:14px">Existencias de ejemplo: la red inicia operaciones en marzo de 2027. Los componentes de muy bajo costo se venden en paquete.</p>
+</div></section>
+
+<section class="band" id="ubicaciones"><div class="wrap">
+  <h2>Ubicaciones</h2>
+  <div class="two">
+    <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Colomos</h3><p>Máquina NX-01 en el edificio de laboratorios, junto a la zona de prácticas de electrónica.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
+    <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Tonalá</h3><p>Máquina NX-01 en el edificio de laboratorios del plantel.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:16px">Próximamente: CUCEI en 2028 y más planteles de la Zona Metropolitana de Guadalajara en 2029. El horario de acceso es el de cada edificio.</p>
+</div></section>
+
+<section class="band soft" id="promociones"><div class="wrap promo">
+  <div><h2>Enciende el Nodo</h2><p class="lead">La campaña de lanzamiento en cada plantel nuevo.</p><img class="banner" alt="Banner de Nodo24: tu primera pieza va por nosotros, hasta $15 de descuento en tu primera compra" src="banner.jpg" loading="lazy" width="1200" height="628"></div>
+  <div class="plist">
+    <div class="p"><strong>Tu primera pieza va por nosotros</strong>Hasta $15 de descuento en tu primera compra durante las dos primeras semanas de operación, una vez por usuario registrado.</div>
+    <div class="p"><strong>Fundadores Nodo24</strong>Los primeros 200 registrados reciben 30 puntos y un paquete de inicio con LED, resistencias y jumpers.</div>
+    <div class="p"><strong>Reto 60 segundos</strong>Enciende un LED en una protoboard en menos de un minuto el día del lanzamiento y gana puntos; los tres mejores tiempos ganan una tarjeta, un módulo o una protoboard.</div>
+    <div class="p"><strong>Puntos dobles en parciales</strong>Cada compra en semana de exámenes y entrega de proyectos suma el doble.</div>
+    <div class="p"><strong>Trae a tu compa</strong>25 puntos para ti y para quien invites cuando haga su primera compra.</div>
+    <div class="p"><strong>#HechoConNodo24</strong>Publica tu proyecto armado con piezas de la máquina y gana piezas para tu proyecto final.</div>
+    <p class="small">Cada promoción tiene vigencia, condiciones y límite de premios publicados en esta página y en la pantalla de la máquina.</p>
+  </div>
+</div></section>
+
+<section class="band dark" id="puntos"><div class="wrap">
+  <h2>Programa de puntos</h2>
+  <p class="lead">Regístrate una vez y cada compra en la máquina suma puntos que cambias por piezas.</p>
+  <div class="tiers">
+    <div class="tier"><strong>5 sellos</strong>Un paquete de piezas básicas a elegir.</div>
+    <div class="tier"><strong>10 sellos</strong>Un sensor o módulo del catálogo.</div>
+    <div class="tier"><strong>15 sellos</strong>Sudadera Nodo24 edición fundador.</div>
+  </div>
+  <form id="reg" novalidate>
+    <label>Nombre<input id="nom" autocomplete="name" required></label>
+    <label>Correo<input id="cor" type="email" autocomplete="email" required></label>
+    <label>Plantel<select id="pla"><option>CETI Colomos</option><option>CETI Tonalá</option><option>Otro plantel</option></select></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="acp" type="checkbox" style="width:22px;min-height:22px;margin-top:3px"> Acepto el aviso de privacidad de Nodo24.</label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn fill" type="submit">Registrarme</button>
+    <div class="ok-msg" id="ok" role="status"></div>
+  </form>
+  <p class="small" style="margin-top:12px">Los registros se activan al iniciar operaciones en marzo de 2027.</p>
+</div></section>
+
+<section class="band" id="acopio"><div class="wrap two">
+  <div><h2>Acopio de residuos electrónicos</h2><p>Junto a cada máquina hay un módulo donde puedes dejar componentes que ya no sirven y pilas usadas. Nodo24 los entrega a un gestor autorizado y conserva los comprobantes.</p><p>Usamos el empaque mínimo: una bolsa reciclable con etiqueta, sin blíster ni sobreempaque.</p></div>
+  <div class="place"><h3>Qué puedes dejar</h3><ul><li>Resistencias, capacitores, LED y circuitos dañados</li><li>Módulos y tarjetas que ya no funcionan</li><li>Pilas y baterías usadas</li><li>Cables y protoboards rotos</li></ul></div>
+</div></section>
+
+<section class="band soft" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué pasa si pago y la pieza no cae?</summary><p>La cortina infrarroja vigila la caída: si no detecta la pieza, la espiral da otra vuelta y, si aun así falla, el cobro se reembolsa en segundos y recibes 10 puntos.</p></details>
+  <details><summary>¿Puedo cambiar una pieza defectuosa?</summary><p>Sí, cambiamos piezas con defecto de fábrica dentro de los 7 días siguientes con el folio que aparece en la pantalla al comprar.</p></details>
+  <details><summary>¿Los precios son más caros que en la tienda?</summary><p>Nuestra lista se fija sin IVA y nunca queda más de 10 % arriba del precio de referencia de la tienda; en la máquina ves el total con IVA antes de pagar. No hay cobro extra por la hora. A cambio te ahorras el traslado al centro.</p></details>
+  <details><summary>¿Puedo pedir en línea y recoger después?</summary><p>No: el catálogo en línea sirve para consultar precios, existencias y tus puntos. La compra se hace en la máquina, para que la pieza esté contigo en minutos.</p></details>
+  <details><summary>¿Necesito factura?</summary><p>Escríbenos con el folio de tu compra y los datos fiscales y te enviamos la factura.</p></details>
+  <details><summary>¿Mi laboratorio o club puede comprar por volumen?</summary><p>Sí, con un convenio de reposición institucional con precio preferente por volumen y prioridad de reabasto de las piezas de la práctica de la semana.</p></details>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap two">
+  <div><h2>Contacto</h2><p>¿Falta una pieza en el catálogo, quieres una máquina en tu plantel o eres jefe de laboratorio? Escríbenos.</p><p class="small">Soporte en WhatsApp con respuesta en menos de 24 horas desde marzo de 2027.</p></div>
+  <form id="con" novalidate style="max-width:none">
+    <label>Nombre<input id="cn" required></label>
+    <label>Correo<input id="ce" type="email" required></label>
+    <label>Mensaje<textarea id="cm" rows="4" required></textarea></label>
+    <div class="err" id="cerr" role="alert"></div>
+    <button class="btn fill" type="submit">Enviar mensaje</button>
+    <div class="ok-msg" id="cok" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="band" id="privacidad"><div class="wrap">
+  <div><a class="brand" href="#inicio">nodo<b>24</b></a><p style="margin-top:10px">Todo lo que necesitas en un solo punto. Máquinas expendedoras de componentes electrónicos dentro de los planteles de ingeniería y bachillerato tecnológico de la Zona Metropolitana de Guadalajara.</p></div>
+  <div><h3>Explora</h3><ul><li><a href="#catalogo">Catálogo en línea</a></li><li><a href="#ubicaciones">Ubicaciones</a></li><li><a href="#promociones">Promociones</a></li><li><a href="#puntos">Programa de puntos</a></li></ul></div>
+  <div><h3>Ayuda</h3><ul><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#acopio">Acopio de residuos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+  <div><h3>Pagos</h3><ul><li>Tarjeta de crédito y débito</li><li>Celular (sin contacto)</li><li>Monedas y billetes de $20 a $200</li></ul></div>
+  <div class="legal"><p><strong>Aviso de privacidad simplificado.</strong> Nodo24, S.A.S. usa tu nombre, correo y plantel solo para administrar tus puntos, cupones y la atención a tus reportes; no los vende ni los comparte. Puedes pedir el acceso, la corrección o la eliminación de tus datos escribiéndonos desde el formulario de contacto.</p><p>© 2026 Nodo24 · Proyecto de emprendimiento de Ingeniería Mecatrónica, Centro de Enseñanza Técnica Industrial, Guadalajara, Jalisco.</p></div>
+</div></footer>
+
+<script>
+{
+const C=[
+ ['Resistencias de carbón ¼ W, paquete de 10 (10 valores)','Componentes',3.5,[38,22]],
+ ['Capacitores cerámicos, paquete de 10','Componentes',5.5,[14,9]],
+ ['Capacitores electrolíticos, paquete de 5','Componentes',7.5,[11,3]],
+ ['LED de 5 mm, paquete de 10','Componentes',7.5,[17,12]],
+ ['Diodos 1N4007, paquete de 10','Componentes',7.5,[9,0]],
+ ['Transistores 2N2222 / BC547, paquete de 5','Componentes',6.5,[12,8]],
+ ['Temporizador 555','Componentes',8,[7,2]],
+ ['Amplificador LM358','Componentes',8,[6,5]],
+ ['Potenciómetro 10 kΩ','Componentes',6.5,[10,6]],
+ ['Juego de 10 cables jumper dupont','Armado',6.5,[20,14]],
+ ['Protoboard de 830 puntos','Armado',38.5,[7,4]],
+ ['Headers de 40 pines','Armado',6.5,[13,10]],
+ ['Batería de 9 V con broche','Armado',40,[9,2]],
+ ['Tarjeta compatible con Arduino Uno','Tarjetas',137.5,[5,3]],
+ ['Tarjeta compatible con Arduino Nano','Tarjetas',100,[4,0]],
+ ['Tarjeta de desarrollo ESP32 DevKit','Tarjetas',143,[6,2]],
+ ['Sensor ultrasónico HC-SR04','Módulos',49,[6,4]],
+ ['Driver de motores L298N','Módulos',49,[3,1]],
+ ['Módulo relevador de 1 canal','Módulos',49,[5,5]],
+ ['Pantalla LCD 16×2','Módulos',49,[4,2]],
+ ['Servomotor SG90','Módulos',49,[6,3]]];
+const cats=['Todo','Componentes','Armado','Módulos','Tarjetas'];
+let cat='Todo';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+n.toFixed(2);
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),m=+$('m').value;
+  const list=C.filter(c=>(cat==='Todo'||c[1]===cat)&&c[0].toLowerCase().includes(q));
+  $('cards').innerHTML=list.length?list.map(c=>{const s=c[3][m],k=s===0?'out':s<5?'low':'ok',t=s===0?'Agotado · reabasto en 24 h':s<5?`Quedan ${s}`:`${s} disponibles`;
+    return `<article class="item"><span class="cat">${esc(c[1])}</span><h3>${esc(c[0])}</h3><div class="row"><span class="price">${fmt(c[2])}<small style="display:block;font:500 12px DM Sans,sans-serif;opacity:.7">+ IVA · total ${fmt(Math.round(c[2]*1.16*2)/2)}</small></span><span class="stock"><span class="dot ${k}"></span>${t}</span></div></article>`}).join('')
+    :'<div class="empty">No encontramos esa pieza. Escríbenos en Contacto y la consideramos para el catálogo.</div>';
+}
+$('chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.textContent;
+  for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);draw()});
+$('q').addEventListener('input',draw);$('m').addEventListener('change',draw);draw();
+const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+$('reg').addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value.trim(),c=$('cor').value.trim();
+  if(!n||!mailOk(c)){$('err').textContent='Escribe tu nombre y un correo válido.';return}
+  if(!$('acp').checked){$('err').textContent='Para registrarte acepta el aviso de privacidad.';return}
+  $('err').textContent='';const code='N24-'+Math.random().toString(36).slice(2,7).toUpperCase();
+  $('ok').style.display='block';$('ok').textContent=`Vista previa del registro: ${n}, tu código de fundador sería ${code} en la máquina de ${$('pla').value}. Los registros se guardan a partir de marzo de 2027; por ahora este formulario no envía datos.`;e.target.reset()});
+$('con').addEventListener('submit',e=>{e.preventDefault();
+  if(!$('cn').value.trim()||!mailOk($('ce').value.trim())||!$('cm').value.trim()){$('cerr').textContent='Completa nombre, correo y mensaje.';return}
+  $('cerr').textContent='';$('cok').style.display='block';$('cok').style.background='var(--ice)';$('cok').style.color='var(--night)';
+  $('cok').textContent='Gracias. El buzón de contacto se activa en marzo de 2027; por ahora este formulario no envía tu mensaje.';e.target.reset()});
+}
+</script>
+</body>
+</html>
