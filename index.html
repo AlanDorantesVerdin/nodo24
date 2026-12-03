@@ -9,6 +9,7 @@
 <meta property="og:title" content="Nodo24 · Componentes en tu campus">
 <meta property="og:description" content="Todo lo que necesitas en un solo punto: componentes electrónicos en una máquina dentro de tu plantel.">
 <meta property="og:image" content="banner.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
 <style>
@@ -144,6 +145,14 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 @media(prefers-reduced-motion:reduce){.fl,.pulse{animation:none}}
 @media(max-width:900px){.pbanner,.pts-top{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.pgrid{grid-template-columns:1fr}}
+#mapa{height:420px;border-radius:16px;border:1px solid var(--line);overflow:hidden;z-index:0;background:var(--soft)}
+#mapa .m-bg{fill:transparent}
+.pin{width:40px;height:52px;filter:drop-shadow(0 6px 8px rgba(8,28,54,.35))}
+.pin.on::before{content:"";position:absolute;left:-10px;top:-6px;width:60px;height:60px;border-radius:50%;background:#4C93D6;opacity:.25;animation:pulse 2.4s ease-in-out infinite}
+.leaflet-popup-content{font:14px/1.45 "DM Sans",sans-serif;margin:12px 14px}
+.leaflet-popup-content b{font:700 16px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:2px;color:#0F2F57}
+.leaflet-popup-content a{font-weight:600}
+@media(max-width:600px){#mapa{height:340px}}
 </style>
 </head>
 <body>
@@ -211,7 +220,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
 <section class="band" id="ubicaciones"><div class="wrap">
   <h2>Ubicaciones</h2>
-  <div class="map" data-scene="map"></div>
+  <div class="map"><div id="mapa" role="region" aria-label="Mapa de Guadalajara con las máquinas Nodo24"></div></div>
   <div class="two">
     <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Colomos</h3><p>Máquina NX-01 en el edificio de laboratorios, junto a la zona de prácticas de electrónica.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
     <div class="place"><span class="st">Marzo de 2027</span><h3 style="margin-top:12px">CETI plantel Tonalá</h3><p>Máquina NX-01 en el edificio de laboratorios del plantel.</p><ul><li>Pago con tarjeta, celular o efectivo</li><li>Módulo de acopio de residuos electrónicos</li><li>Reabasto dos veces por semana</li></ul></div>
@@ -417,6 +426,25 @@ $('con').addEventListener('submit',e=>{e.preventDefault();
   $('cerr').textContent='';$('cok').style.display='block';$('cok').style.background='var(--ice)';$('cok').style.color='var(--night)';
   $('cok').textContent='Gracias. El buzón de contacto se activa en marzo de 2027; por ahora este formulario no envía tu mensaje.';e.target.reset()});
 }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(()=>{const box=document.getElementById('mapa');
+if(!window.L){box.innerHTML=SCENE.map();return}
+const P=[
+ {n:'CETI plantel Colomos',d:'Nueva Escocia 1885, Providencia, Guadalajara',f:'Máquina NX-01 · marzo 2027',c:[20.7029,-103.3893],on:1},
+ {n:'CETI plantel Tonalá',d:'Circuito Loma Norte 8962, Loma Dorada, Tonalá',f:'Máquina NX-01 · marzo 2027',c:[20.6299,-103.2516],on:1},
+ {n:'CUCEI',d:'Blvd. Marcelino García Barragán 1421, Guadalajara',f:'Próximamente · 2028',c:[20.6567,-103.3253],on:0}];
+const map=L.map(box,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
+L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:'abcd',
+ attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+const pin=on=>L.divIcon({className:'',iconSize:[40,52],iconAnchor:[20,50],popupAnchor:[0,-46],
+ html:`<div class="pin ${on?'on':''}" style="position:relative"><svg viewBox="0 0 40 52" width="40" height="52"><path d="M20 50 C8 34 3 26 3 18 a17 17 0 0 1 34 0 c0 8-5 16-17 32z" fill="${on?'#0F2F57':'#fff'}" stroke="${on?'#fff':'#2A74BD'}" stroke-width="3" ${on?'':'stroke-dasharray="5 4"'}/><g transform="translate(8.5 10) scale(.105)" fill="none" stroke="${on?'#fff':'#2A74BD'}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M28 40 L48 20 L84 20 L100 36 L100 52 L36 116 L164 116"/><path d="M164 20 L108 76 L192 76"/><path d="M164 20 L164 116"/></g></svg></div>`});
+P.forEach(p=>L.marker(p.c,{icon:pin(p.on),title:p.n,alt:p.n}).addTo(map).bindPopup(`<b>${p.n}</b>${p.f}<br><span style="color:#4a5a70">${p.d}</span><br><a href="https://www.google.com/maps/dir/?api=1&destination=${p.c[0]},${p.c[1]}" target="_blank" rel="noopener">Cómo llegar</a>`));
+L.polyline([P[0].c,P[2].c,P[1].c],{color:'#2A74BD',weight:3,dashArray:'2 9',lineCap:'round',opacity:.8}).addTo(map);
+map.fitBounds(L.latLngBounds(P.map(p=>p.c)).pad(.25));
+})();
 </script>
 </body>
 </html>
