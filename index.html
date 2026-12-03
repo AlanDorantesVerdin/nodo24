@@ -148,7 +148,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 #mapa{height:420px;border-radius:16px;border:1px solid var(--line);overflow:hidden;z-index:0;background:var(--soft)}
 .tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
 .pin{width:40px;height:52px;filter:drop-shadow(0 6px 8px rgba(8,28,54,.35))}
-.pin.on::before{content:"";position:absolute;left:-10px;top:-6px;width:60px;height:60px;border-radius:50%;background:#4C93D6;opacity:.25;animation:pulse 2.4s ease-in-out infinite}
+.pin.on::before{content:"";position:absolute;z-index:-1;left:-4px;top:-6px;width:48px;height:48px;border-radius:50%;background:#4C93D6;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.5);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pin.on::before{animation:none;opacity:.2}}
 .leaflet-popup-content{font:14px/1.45 "DM Sans",sans-serif;margin:12px 14px}
 .leaflet-popup-content b{font:700 16px "Bricolage Grotesque",sans-serif;display:block;margin-bottom:2px;color:#0F2F57}
 .leaflet-popup-content a{font-weight:600}
