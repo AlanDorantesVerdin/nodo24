@@ -202,7 +202,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   <p class="lead">Sin registro obligatorio, sin cantidad mínima y sin salir de tu edificio.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><div class="ill" data-icon="phone"></div><h3>Revisa el catálogo</h3><p>Consulta aquí qué hay en la máquina de tu plantel y cuántas piezas quedan antes de bajar.</p></div>
-    <div class="step"><div class="n">2</div><div class="ill" data-icon="screen"></div><h3>Elige en la pantalla</h3><p>Busca por categoría; la máquina muestra el precio total, con IVA incluido, antes de cobrar.</p></div>
+    <div class="step"><div class="n">2</div><div class="ill" data-icon="screen"></div><h3>Elige en la pantalla</h3><p>Busca por categoría; la máquina muestra el precio final, con IVA incluido, antes de cobrar.</p></div>
     <div class="step"><div class="n">3</div><div class="ill" data-icon="pay"></div><h3>Paga como prefieras</h3><p>Tarjeta de crédito o débito, celular, monedas o billetes de $20 a $200, con cambio.</p></div>
     <div class="step"><div class="n">4</div><div class="ill" data-icon="bag"></div><h3>Recoge tu pieza</h3><p>Sale en bolsa antiestática con etiqueta. Si no cae, el cobro se reembolsa solo y te damos 10 puntos.</p></div>
   </div>
@@ -269,7 +269,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
   <h2>Preguntas frecuentes</h2>
   <details><summary>¿Qué pasa si pago y la pieza no cae?</summary><p>La cortina infrarroja vigila la caída: si no detecta la pieza, la espiral da otra vuelta y, si aun así falla, el cobro se reembolsa en segundos y recibes 10 puntos.</p></details>
   <details><summary>¿Puedo cambiar una pieza defectuosa?</summary><p>Sí, cambiamos piezas con defecto de fábrica dentro de los 7 días siguientes con el folio que aparece en la pantalla al comprar.</p></details>
-  <details><summary>¿Los precios son más caros que en la tienda?</summary><p>Nuestra lista se fija sin IVA y nunca queda más de 10 % arriba del precio de referencia de la tienda; en la máquina ves el total con IVA antes de pagar. No hay cobro extra por la hora. A cambio te ahorras el traslado al centro.</p></details>
+  <details><summary>¿Los precios son más caros que en la tienda?</summary><p>Nunca más de 10 % arriba del precio de la tienda, comparando los dos con IVA incluido: lo que ves en la lista es lo que pagas. No hay cobro extra por la hora. A cambio te ahorras el traslado al centro.</p></details>
   <details><summary>¿Puedo pedir en línea y recoger después?</summary><p>No: el catálogo en línea sirve para consultar precios, existencias y tus puntos. La compra se hace en la máquina, para que la pieza esté contigo en minutos.</p></details>
   <details><summary>¿Necesito factura?</summary><p>Escríbenos con el folio de tu compra y los datos fiscales y te enviamos la factura.</p></details>
   <details><summary>¿Mi laboratorio o club puede comprar por volumen?</summary><p>Sí, con un convenio de reposición institucional con precio preferente por volumen y prioridad de reabasto de las piezas de la práctica de la semana.</p></details>
@@ -410,7 +410,7 @@ function draw(){
   const q=$('q').value.trim().toLowerCase(),m=+$('m').value;
   const list=C.filter(c=>(cat==='Todo'||c[1]===cat)&&c[0].toLowerCase().includes(q));
   $('cards').innerHTML=list.length?list.map(c=>{const s=c[3][m],k=s===0?'out':s<5?'low':'ok',t=s===0?'Agotado · reabasto en 24 h':s<5?`Quedan ${s}`:`${s} disponibles`;
-    return `<article class="item"><div class="thumb">${svgArt(c[4])}</div><span class="cat">${esc(c[1])}</span><h3>${esc(c[0])}</h3><div class="row"><span class="price">${fmt(c[2])}<small style="display:block;font:500 12px DM Sans,sans-serif;opacity:.7">+ IVA · total ${fmt(Math.round(c[2]*1.16*2)/2)}</small></span><span class="stock"><span class="dot ${k}"></span>${t}</span></div></article>`}).join('')
+    return `<article class="item"><div class="thumb">${svgArt(c[4])}</div><span class="cat">${esc(c[1])}</span><h3>${esc(c[0])}</h3><div class="row"><span class="price">${fmt(c[2])}<small style="display:block;font:500 12px DM Sans,sans-serif;opacity:.7">IVA incluido</small></span><span class="stock"><span class="dot ${k}"></span>${t}</span></div></article>`}).join('')
     :'<div class="empty">No encontramos esa pieza. Escríbenos en Contacto y la consideramos para el catálogo.</div>';
 }
 $('chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
